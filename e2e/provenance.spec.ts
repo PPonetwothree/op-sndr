@@ -29,7 +29,7 @@ test.describe("Provenance, methods and audit", () => {
     await expect(history).toContainText("Evidence class: BLUE → GREEN");
     await expect(history).toContainText("Muridke");
     await selectEvent(page, "EVT-002");
-    await expect(page.locator("aside").last()).toContainText("Unchanged since version 0.1.0");
+    await expect(page.locator("aside").last().getByTestId("record-history")).toContainText("Field citations: 0 → 2");
     await openModule(page, "Methods & Data");
     await expect(page.getByTestId("release-summary")).toContainText("18 × BLUE→GREEN");
   });

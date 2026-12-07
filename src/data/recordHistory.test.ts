@@ -20,6 +20,13 @@ describe("record history", () => {
     });
     RECORD_HISTORY.sources.forEach((s) => expect(src.has(s.sourceId), s.sourceId).toBe(true));
   });
+  it("credits the 0.2.0 citations to 0.2.0, not to the 0.1.0 baseline", () => {
+    // Regression: before releases 0.1.0–0.5.0 were tagged, 0.1.0 resolved to a commit that
+    // already held the 0.2.0 citations, so 0.2.0 showed no changes.
+    expect(RECORD_HISTORY.releases[0]).toMatchObject({ version: "0.1.0", how: "tag" });
+    const r = releaseSummary().find((x) => x.version === "0.2.0")!;
+    expect(r.eventsChanged).toBe(54);
+  });
   it("records the 0.6.0 corroboration upgrades and the new air-engagement event", () => {
     const r = releaseSummary().find((x) => x.version === "0.6.0")!;
     expect(r.classChanges["BLUE→GREEN"]).toBe(18);

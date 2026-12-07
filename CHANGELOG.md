@@ -4,6 +4,10 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Fixed
+
+- Record history credited the 0.2.0 changes (field citations on all 54 events) to the 0.1.0 baseline, because releases before 0.6.0 had no tags and 0.1.0 fell back to the last commit carrying that version, which already held the 0.2.0 data. Releases 0.1.0–0.5.0 are now tagged at their release commits (0.1.0 at the baseline commit), and a test checks that 0.2.0 records the 54 changed events.
+
 ## [0.10.0] – 2026-11-08 · Record history
 
 ### Added
